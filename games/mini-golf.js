@@ -13,13 +13,13 @@ GH7.factories.golf=api=>{
  if(cfg.online)api.poll(sync);
  function posOnPath(){let f=clamp(1-anim/duration,0,1)*(path.length-1),i=Math.floor(f),a=path[i],b=path[Math.min(i+1,path.length-1)];return [a[0]+(b[0]-a[0])*(f-i),a[1]+(b[1]-a[1])*(f-i)]}
  function shotVector(p,x,y){let dx=(p.x-x)*3.8,dy=(p.y-y)*3.8,k=Math.min(1,400/(Math.hypot(dx,dy)||1));return [dx*k,dy*k]}
- function drawCourse(c,m,idx){c.fillStyle=['#193a42','#204e5a','#192d52','#142b40','#553b56','#614e3c','#345775','#19273f','#284b4b'][idx];c.fillRect(0,0,640,520);GH7.panorama(c,'13-mini-golf/landscape',0,520,140);box(c,30,65,580,405,24,'#0e222a90');box(c,35,60,570,394,18,m[1]);c.strokeStyle='#dfd7ab';c.lineWidth=7;c.stroke();
+ function drawCourse(c,m,idx){c.fillStyle=['#193a42','#204e5a','#192d52','#142b40','#553b56','#614e3c','#345775','#19273f','#284b4b'][idx];c.fillRect(0,0,640,520);GH7.photo(c,'13-mini-golf/course-'+(idx+1),0,0,640,520);box(c,30,65,580,405,24,'#0e222a90');box(c,35,60,570,394,18,m[1]);c.strokeStyle='#dfd7ab';c.lineWidth=7;c.stroke();
   c.save();c.beginPath();c.roundRect(40,65,560,384,15);c.clip();
-  for(let i=0;i<12;i++)box(c,40+i*47,65,23,384,0,'#ffffff08');
+  const surf=GH7.imageAsset('13-mini-golf/surface-'+(idx+1));if(surf.complete&&surf.naturalWidth){c.fillStyle=c.createPattern(surf,'repeat');c.fillRect(40,65,560,384)}for(let i=0;i<12;i++)box(c,40+i*47,65,23,384,0,'#ffffff08');
   if(idx===2||idx===6||idx===7){for(let j=0;j<7;j++)for(let i=0;i<10;i++){line(c,40+i*58,65+j*55,69+i*58,92+j*55,'#ffffff13',1);line(c,69+i*58,92+j*55,98+i*58,65+j*55,'#ffffff13',1)}}
   if(idx===3){for(let i=0;i<10;i++)line(c,46+i*58,67,46+i*58,447,'#a9eaf020',1);for(let i=0;i<7;i++)line(c,40,68+i*62,600,68+i*62,'#a9eaf020',1)}
   const [hx,hy]=m[6],[tx,ty]=m[5];ell(c,hx,hy,60,48,'#ffffff18');ell(c,hx,hy,45,35,'#ffffff10');ell(c,tx,ty,25,25,'#14332930');c.strokeStyle='#ffffff80';c.lineWidth=1.5;c.beginPath();c.arc(tx,ty,20,0,Math.PI*2);c.stroke();text(c,'TEE',tx,ty+31,10,'#fff','center');
-  for(const [x,y,r] of m[4]){ell(c,x+4,y+8,r+3,r+3,'#10273366');ell(c,x,y,r,r,m[2]);c.strokeStyle='#f4e6c788';c.lineWidth=2;c.stroke();const key=[0,4,8].includes(idx)?'shrub':'rock';if(!GH7.sprite(c,'13-mini-golf/'+key,x-r,y-r,2*r,2*r,false)){ell(c,x-r*.14,y-r*.17,r*.66,r*.63,'#ffffff25')}if(idx===3||idx===7){c.strokeStyle='#c9f5ff88';c.lineWidth=2;c.beginPath();c.arc(x,y,r-4,0,Math.PI*2);c.stroke()}}
+  for(const [x,y,r] of m[4]){ell(c,x+4,y+8,r+3,r+3,'#10273366');ell(c,x,y,r,r,m[2]);c.strokeStyle='#f4e6c788';c.lineWidth=2;c.stroke();const key='obstacle-'+(idx+1);if(!GH7.sprite(c,'13-mini-golf/'+key,x-r,y-r,2*r,2*r,false)){ell(c,x-r*.14,y-r*.17,r*.66,r*.63,'#ffffff25')}if(idx===3||idx===7){c.strokeStyle='#c9f5ff88';c.lineWidth=2;c.beginPath();c.arc(x,y,r-4,0,Math.PI*2);c.stroke()}}
   c.restore();ell(c,hx+2,hy+4,14,11,'#1b323c55');ell(c,hx,hy,12,12,'#112d28');ell(c,hx,hy,8,8,'#050c12');if(!GH7.sprite(c,'13-mini-golf/flag',hx-10,hy-58,41,58)){line(c,hx,hy,hx,hy-53,'#f5e9c7',2);poly(c,[[hx,hy-53],[hx+30,hy-44],[hx,hy-35]],'#f56d76')}
   GH7.sprite(c,'13-mini-golf/lantern',4,78,26,40);GH7.sprite(c,'13-mini-golf/rock',608,390,28,30);
  }
